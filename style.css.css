@@ -1,0 +1,415 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Georgia", serif;
+}
+
+
+body{
+
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle,#fff7e6,#c9a24d);
+
+}
+
+
+/* საწყისი ეკრანი */
+
+#intro{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:absolute;
+    z-index:5;
+
+    background:
+    linear-gradient(
+    135deg,
+    #fff8ed,
+    #d4af37
+    );
+
+}
+
+
+#intro h2{
+
+    margin-top:40px;
+
+    color:#8b6b22;
+
+    letter-spacing:3px;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+
+@keyframes pulse{
+
+    50%{
+        opacity:.4;
+    }
+
+}
+
+
+
+/* კონვერტი */
+
+
+.envelope{
+
+    width:280px;
+    height:190px;
+
+    background:#fff;
+
+    position:relative;
+
+    cursor:pointer;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.25);
+
+    overflow:hidden;
+
+    animation:float 3s infinite;
+
+}
+
+
+
+@keyframes float{
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+}
+
+
+
+.flap{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    135deg,
+    #f5d88a,
+    #c9972b
+    );
+
+    clip-path:
+    polygon(0 0,100% 0,50% 60%);
+
+    transform-origin:top;
+
+    transition:1.5s;
+
+    z-index:3;
+
+}
+
+
+
+.letter{
+
+    position:absolute;
+
+    width:85%;
+    height:80%;
+
+    background:white;
+
+    left:7.5%;
+    top:20%;
+
+    border-radius:5px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:40px;
+
+}
+
+
+
+
+/* მოსაწვევი */
+
+
+#invitation{
+
+    display:none;
+
+    width:100%;
+    height:100vh;
+
+    overflow:auto;
+
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+
+.card{
+
+    width:90%;
+
+    max-width:500px;
+
+    padding:40px;
+
+    text-align:center;
+
+    background:
+
+    rgba(255,255,255,.85);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+
+    box-shadow:
+
+    0 20px 60px rgba(0,0,0,.25);
+
+
+    animation:appear 2s;
+
+}
+
+
+
+@keyframes appear{
+
+    from{
+
+        opacity:0;
+        transform:translateY(80px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+        transform:none;
+
+    }
+
+}
+
+
+
+.card h1{
+
+    color:#b8860b;
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.divider{
+
+    font-size:35px;
+
+}
+
+
+
+.date,
+.location{
+
+    margin:20px;
+
+    font-size:20px;
+
+    color:#5b4720;
+
+}
+
+
+
+.countdown{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    margin:30px 0;
+
+}
+
+
+
+.countdown div{
+
+    background:#b8860b;
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    min-width:65px;
+
+}
+
+
+
+.countdown span{
+
+    display:block;
+
+    font-size:22px;
+
+}
+
+
+
+.countdown small{
+
+    font-size:11px;
+
+}
+
+
+
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    margin:8px 0;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+    45deg,
+    #d4af37,
+    #8b6b22
+    );
+
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+    transform:scale(1.03);
+
+}
+
+
+
+/* გულები */
+
+
+.heart{
+
+    position:absolute;
+
+    font-size:25px;
+
+    animation:heart 6s linear infinite;
+
+}
+
+
+
+@keyframes heart{
+
+    from{
+
+        transform:translateY(100vh);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-20vh);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* მობილური */
+
+
+@media(max-width:600px){
+
+
+.card{
+
+    padding:25px;
+
+}
+
+
+.card h1{
+
+    font-size:32px;
+
+}
+
+
+.envelope{
+
+    width:230px;
+    height:150px;
+
+}
+
+
+}
